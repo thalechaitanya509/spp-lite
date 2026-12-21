@@ -15,8 +15,8 @@ and a tree-walking **interpreter**. A desktop GUI shows the output and the AST.
 inscribe x = 5;
 inscribe sum = 0;
 perpetuate (x > 0) { sum = sum + x; x = x - 1; }
-perchance (sum > 10) { proclaim "bada hai"; }
-otherwise { proclaim "chhota hai"; }
+perchance (sum > 10) { proclaim "big value"; }
+otherwise { proclaim "small value"; }
 proclaim sum;   // 15
 ```
 
