@@ -1,0 +1,6 @@
+inscribe x = 5;
+inscribe sum = 0;
+perpetuate (x > 0) { sum = sum + x; x = x - 1; }
+perchance (sum > 10) { proclaim "bada hai"; }
+otherwise { proclaim "chhota hai"; }
+proclaim sum;   // 15

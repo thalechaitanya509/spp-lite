@@ -1,0 +1,95 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Build spp (S++ Lite)",
+            "command": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\mingw\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "lexer.cpp",
+                "interp.cpp",
+                "main.cpp",
+                "-o",
+                "spp.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "type": "cppbuild",
+            "label": "Build spp_gui",
+            "command": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\mingw\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-O2",
+                "lexer.cpp",
+                "interp.cpp",
+                "gui_main.cpp",
+                "-o",
+                "spp_gui.exe",
+                "-mwindows",
+                "-lcomctl32",
+                "-static-libgcc",
+                "-static-libstdc++"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "type": "cppbuild",
+            "label": "Build interp_test",
+            "command": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\mingw\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "lexer.cpp",
+                "interp.cpp",
+                "interp_test.cpp",
+                "-o",
+                "interp_test.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "type": "cppbuild",
+            "label": "Build lexer_test",
+            "command": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\mingw\\bin\\g++.exe",
+            "args": [
+                "-std=c++17",
+                "-g",
+                "lexer.cpp",
+                "lexer_test.cpp",
+                "-o",
+                "lexer_test.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        }
+    ]
+}

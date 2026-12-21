@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug spp (demo.spl)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\spp.exe",
+            "args": [
+                "demo.spl"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\gdb\\win\\x64\\bin\\gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build spp (S++ Lite)"
+        },
+        {
+            "name": "Debug interp_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\interp_test.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\Program Files\\JetBrains\\CLion 2026.1.4\\bin\\gdb\\win\\x64\\bin\\gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build interp_test"
+        }
+    ]
+}
