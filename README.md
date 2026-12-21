@@ -7,7 +7,7 @@ and a tree-walking **interpreter**. A desktop GUI shows the output and the AST.
 > Note: this is a learning project. It is unrelated to the separate "S++" systems
 > language that also exists.
 
-![GUI screenshot](screenshot.png)
+
 
 ## Example
 
