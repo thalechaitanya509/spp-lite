@@ -23,7 +23,7 @@ proclaim sum;   // 15
 Output:
 
 ```
-bada hai
+big value
 15
 ```
 
