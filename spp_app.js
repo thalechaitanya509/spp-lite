@@ -188,83 +188,96 @@ const HTML_PAGE = `<!DOCTYPE html>
 <title>S++ Lite Desktop App</title>
 <style>
   :root {
-    --bg: #11161f;
-    --panel: #18202c;
-    --panel-alt: #131923;
-    --border: #2a3547;
-    --text: #e6edf5;
-    --muted: #8ea0b8;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --ok: #22c55e;
-    --err: #ef4444;
-    --node-kind: #60a5fa;
-    --node-text: #fbbf24;
+    --bg: #040d08; --text: #e7f5ec; --muted: #7f9b8a; --line: rgba(74,222,128,0.16);
+    --g1: #4ade80; --g2: #22c55e; --g3: #15803d; --ok: #4ade80; --err: #f87171;
+    --node-kind: #86efac; --node-text: #fcd34d;
+    --tok-kw: #4ade80; --tok-str: #fcd34d; --tok-num: #67e8f9; --tok-com: #5f7a6a;
+    --head: Bahnschrift, "Segoe UI", system-ui, sans-serif;
+    --mono: Consolas, "Cascadia Mono", monospace;
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0; padding: 0; height: 100%; width: 100%;
-    background: var(--bg); color: var(--text);
-    font-family: "Segoe UI", system-ui, sans-serif;
-    overflow: hidden;
+    margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+    color: var(--text); font-family: "Segoe UI", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(40% 45% at 0% 0%, rgba(34,197,94,0.22), transparent 70%),
+      radial-gradient(38% 45% at 100% 100%, rgba(21,128,61,0.28), transparent 70%);
+    background-attachment: fixed;
   }
-  .app {
-    display: flex; flex-direction: column; height: 100vh; padding: 10px; gap: 10px;
+  .app { display: flex; flex-direction: column; height: 100vh; padding: 14px; gap: 12px; }
+  .card {
+    background: linear-gradient(160deg, rgba(22,52,36,0.85), rgba(6,17,11,0.96));
+    border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07);
   }
-  .toolbar {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+  .toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-radius: 999px; }
+  .brand { display: flex; align-items: center; gap: 9px; margin-right: 10px; font: 700 18px var(--head); letter-spacing: 0.02em; }
+  .logo {
+    font-style: normal; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--g1), var(--g3)); color: #03150a; font: 800 14px var(--head);
+    box-shadow: 0 0 16px rgba(34,197,94,0.55);
   }
   button {
-    background: #232e40; color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px; font: 600 13px "Segoe UI", sans-serif; cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s;
   }
-  button:hover { background: #2d3b52; }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  button.primary:hover { background: var(--accent-hover); }
+  button:hover { background: rgba(74,222,128,0.14); box-shadow: 0 0 14px rgba(34,197,94,0.35); }
+  button:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+  button:focus-visible { outline: 2px solid var(--g1); outline-offset: 2px; }
+  button.primary { background: linear-gradient(135deg, var(--g1), var(--g2)); border-color: rgba(255,255,255,0.3); color: #03150a; font-weight: 700; }
+  button.primary::after { content: " \\2192"; }
+  button.primary:hover { box-shadow: 0 0 22px rgba(74,222,128,0.65); background: linear-gradient(135deg, #86efac, var(--g1)); }
   .spacer { flex: 1; }
-  .badge {
-    font-size: 12px; padding: 4px 10px; border-radius: 999px;
-    background: #1e293b; border: 1px solid var(--border); color: var(--muted);
-  }
-  .badge.ok { color: var(--ok); border-color: rgba(34,197,94,0.4); }
-  .badge.err { color: var(--err); border-color: rgba(239,68,68,0.4); }
-  .main {
-    flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-  }
-  .right {
-    display: grid; grid-template-rows: 42% 1fr; gap: 10px; min-height: 0;
-  }
-  .pane {
-    display: flex; flex-direction: column; min-height: 0;
-    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-  }
-  .pane-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 7px 12px; background: var(--panel-alt); border-bottom: 1px solid var(--border);
-    font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
-  }
+  .badge { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--muted); }
+  .badge.ok { color: var(--ok); border-color: rgba(74,222,128,0.5); }
+  .badge.err { color: var(--err); border-color: rgba(248,113,113,0.5); }
+  .stats { display: grid; grid-template-columns: 1.3fr 1.6fr 1fr 1fr 1fr; gap: 12px; height: 104px; }
+  .stat { position: relative; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .lab { font: 700 11px var(--head); letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  .stat b { font: 700 34px/1.1 var(--head); letter-spacing: 0.01em; }
+  .stat small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .stat.hero { flex-direction: row; align-items: center; gap: 14px; background: linear-gradient(150deg, #1fa858, #0b4d28 70%); border-color: rgba(134,239,172,0.45); box-shadow: 0 0 34px rgba(34,197,94,0.3), inset 0 1px 0 rgba(255,255,255,0.25); }
+  .stat.hero .lab { color: rgba(255,255,255,0.8); }
+  .ring { width: 74px; height: 74px; flex: none; }
+  .ring circle { fill: none; stroke-width: 9; }
+  .ring .bg { stroke: rgba(255,255,255,0.2); }
+  .ring .fg { stroke: #ecfdf5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.6s; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 34px; margin-top: 4px; }
+  .bars i { flex: 1; border-radius: 5px; background: rgba(255,255,255,0.1); height: 22%; }
+  .bars i.ok { background: linear-gradient(180deg, var(--g1), var(--g3)); height: 100%; box-shadow: 0 0 10px rgba(34,197,94,0.5); }
+  .bars i.bad { background: linear-gradient(180deg, #fca5a5, #b91c1c); height: 45%; }
+  .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .right { display: grid; grid-template-rows: 42% 1fr; gap: 12px; min-height: 0; }
+  .pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+  .pane:focus-within { border-color: rgba(74,222,128,0.7); box-shadow: 0 0 0 1px rgba(74,222,128,0.3), 0 0 38px rgba(34,197,94,0.3), 0 18px 44px rgba(0,0,0,0.55); }
+  .pane-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; }
+  .ttl { display: flex; align-items: center; gap: 9px; font: 700 12px var(--head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .chip { font-style: normal; font: 700 11px var(--mono); padding: 3px 7px; border-radius: 8px; background: rgba(74,222,128,0.14); color: var(--g1); border: 1px solid var(--line); letter-spacing: 0; }
+  .hint { font-size: 12px; font-style: italic; color: var(--muted); }
   .pane-actions { display: flex; gap: 6px; }
-  .pane-actions button { padding: 2px 8px; font-size: 11px; text-transform: none; }
-  textarea, pre.output {
-    flex: 1; width: 100%; margin: 0; padding: 12px; border: none; outline: none; resize: none;
-    background: transparent; color: var(--text);
-    font-family: Consolas, "Cascadia Mono", monospace; font-size: 14px; line-height: 1.5;
-    overflow: auto;
-  }
-  pre.output.err { color: #fca5a5; }
-  .tree-wrap {
-    flex: 1; overflow: auto; padding: 10px 12px;
-    font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; line-height: 1.45;
-  }
+  .pane-actions button { padding: 2px 10px; font-size: 11px; }
+  pre.output { flex: 1; width: 100%; margin: 0; padding: 4px 16px 14px; overflow: auto; color: var(--text); font: 14px/1.5 var(--mono); }
+  pre.output.err { color: var(--err); }
+  .editor { flex: 1; min-height: 0; display: flex; }
+  .gutter { width: 48px; flex: none; overflow: hidden; padding: 4px 10px 12px 0; text-align: right; color: var(--tok-com); user-select: none; font: 14px/21px var(--mono); }
+  .gutter div { padding-bottom: 60px; }
+  .code-wrap { position: relative; flex: 1; min-width: 0; }
+  #hl, #codeEditor { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 4px 16px 12px 4px; border: none; outline: none; resize: none; font: 14px/21px var(--mono); white-space: pre; tab-size: 4; }
+  #hl { overflow: hidden; pointer-events: none; color: var(--text); }
+  #codeEditor { overflow: auto; background: transparent; color: transparent; caret-color: var(--g1); }
+  #codeEditor::selection { background: rgba(74,222,128,0.35); }
+  .tk-kw { color: var(--tok-kw); font-weight: 700; }
+  .tk-str { color: var(--tok-str); }
+  .tk-num { color: var(--tok-num); }
+  .tk-com { color: var(--tok-com); font-style: italic; }
+  .tree-wrap { flex: 1; overflow: auto; padding: 4px 16px 12px; font: 13px/1.45 var(--mono); }
   details { margin-left: 14px; }
   .tree-wrap > details { margin-left: 0; }
-  summary {
-    cursor: pointer; list-style: none; padding: 2px 4px; border-radius: 4px;
-    display: flex; align-items: center; gap: 6px;
-  }
+  summary { cursor: pointer; list-style: none; padding: 2px 4px; border-radius: 6px; display: flex; align-items: center; gap: 6px; }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: rgba(255,255,255,0.05); }
+  summary:hover { background: rgba(74,222,128,0.1); }
   .leaf { padding: 2px 4px 2px 20px; display: flex; align-items: center; gap: 6px; }
   .twisty { display: inline-block; width: 12px; color: var(--muted); font-size: 11px; }
   details[open] > summary .twisty { transform: rotate(90deg); }
@@ -274,7 +287,8 @@ const HTML_PAGE = `<!DOCTYPE html>
 </head>
 <body>
 <div class="app">
-  <div class="toolbar">
+  <div class="toolbar card">
+    <div class="brand"><i class="logo">S+</i><span>S++ Lite</span></div>
     <button class="primary" id="btnRun">Run (F5 / Ctrl+Enter)</button>
     <button id="btnLoad">Load demo.spl</button>
     <button id="btnClear">Clear</button>
@@ -283,23 +297,40 @@ const HTML_PAGE = `<!DOCTYPE html>
     <span class="badge" id="statusBadge">Status: Ready</span>
   </div>
 
+  <div class="stats">
+    <div class="card stat hero">
+      <svg class="ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"></circle><circle class="fg" id="stRing" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"></circle></svg>
+      <div><span class="lab">Success rate</span><br><b id="stRate">--</b><small>%</small></div>
+    </div>
+    <div class="card stat"><span class="lab">Runs</span><b id="stRuns">0</b><div class="bars" id="stBars"></div></div>
+    <div class="card stat"><span class="lab">Last run</span><div><b id="stMs">--</b><small>ms</small></div></div>
+    <div class="card stat"><span class="lab">Lines</span><b id="stLines">0</b></div>
+    <div class="card stat"><span class="lab">AST nodes</span><b id="stNodes">0</b></div>
+  </div>
+
   <div class="main">
-    <div class="pane">
+    <div class="pane card">
       <div class="pane-head">
-        <span>S++ Lite Code</span>
-        <span style="font-weight:400;text-transform:none;">Tab inserts 4 spaces</span>
+        <span class="ttl"><i class="chip">&lt;/&gt;</i>S++ Lite Code</span>
+        <span class="hint">tab inserts 4 spaces</span>
       </div>
-      <textarea id="codeEditor" spellcheck="false"></textarea>
+      <div class="editor">
+        <div class="gutter" id="gutter"></div>
+        <div class="code-wrap">
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="codeEditor" spellcheck="false" wrap="off"></textarea>
+        </div>
+      </div>
     </div>
 
     <div class="right">
-      <div class="pane">
-        <div class="pane-head"><span>Output</span></div>
+      <div class="pane card">
+        <div class="pane-head"><span class="ttl"><i class="chip">&gt;_</i>Output</span></div>
         <pre class="output" id="outputBox"></pre>
       </div>
-      <div class="pane">
+      <div class="pane card">
         <div class="pane-head">
-          <span>AST Tree View</span>
+          <span class="ttl"><i class="chip">AST</i>Tree view</span>
           <div class="pane-actions">
             <button id="btnExpand">Expand All</button>
             <button id="btnCollapse">Collapse All</button>
@@ -360,6 +391,7 @@ let runCount = 0;
 async function runCode() {
   if (isRunning) return;
   isRunning = true;
+  const t0 = performance.now();
   const btnRun = document.getElementById('btnRun');
   btnRun.disabled = true;
   statusBadge.textContent = 'Status: Running...';
@@ -378,6 +410,7 @@ async function runCode() {
     runCount += 1;
     engineBadge.textContent = 'Engine: ' + (data.engine || 'C++ spp.exe');
     renderAst(data.ast);
+    recordRun(data.ok, t0, data.ast);
 
     if (data.ok) {
       outputBox.classList.remove('err');
@@ -396,6 +429,7 @@ async function runCode() {
       statusBadge.className = 'badge err';
     }
   } catch (err) {
+    recordRun(false, t0, null);
     outputBox.classList.add('err');
     outputBox.textContent = 'App Connection Error:\\n' + (err && err.message ? err.message : String(err));
     statusBadge.textContent = 'Status: Disconnected';
@@ -412,6 +446,7 @@ async function loadDemo() {
     if (!res.ok) throw new Error('Server returned HTTP ' + res.status);
     const data = await res.json();
     codeEditor.value = data.code;
+    refreshEditor();
     await runCode();
   } catch (err) {
     outputBox.classList.add('err');
@@ -444,8 +479,102 @@ codeEditor.addEventListener('keydown', (e) => {
     const end = codeEditor.selectionEnd;
     codeEditor.value = codeEditor.value.slice(0, s) + '    ' + codeEditor.value.slice(end);
     codeEditor.selectionStart = codeEditor.selectionEnd = s + 4;
+    refreshEditor();
   }
 });
+
+const hlLayer = document.getElementById('hl');
+const gutter = document.getElementById('gutter');
+const KEYWORDS = ['inscribe', 'perchance', 'otherwise', 'perpetuate', 'proclaim'];
+
+function isWordChar(c) {
+  return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c === '_';
+}
+function isDigit(c) { return c >= '0' && c <= '9'; }
+
+function highlight(text) {
+  let out = '';
+  let i = 0;
+  const n = text.length;
+  const NL = String.fromCharCode(10);
+  while (i < n) {
+    const c = text[i];
+    if (c === '/' && text[i + 1] === '/') {
+      let j = i;
+      while (j < n && text[j] !== NL) j++;
+      out += '<span class="tk-com">' + esc(text.slice(i, j)) + '</span>';
+      i = j;
+    } else if (c === '"') {
+      let j = i + 1;
+      while (j < n && text[j] !== '"' && text[j] !== NL) j++;
+      if (j < n && text[j] === '"') j++;
+      out += '<span class="tk-str">' + esc(text.slice(i, j)) + '</span>';
+      i = j;
+    } else if (isWordChar(c)) {
+      let j = i;
+      while (j < n && isWordChar(text[j])) j++;
+      const word = text.slice(i, j);
+      if (isDigit(c)) out += '<span class="tk-num">' + esc(word) + '</span>';
+      else if (KEYWORDS.indexOf(word) >= 0) out += '<span class="tk-kw">' + esc(word) + '</span>';
+      else out += esc(word);
+      i = j;
+    } else {
+      out += esc(c);
+      i++;
+    }
+  }
+  return out + NL + ' ';
+}
+
+function refreshEditor() {
+  const text = codeEditor.value;
+  hlLayer.innerHTML = highlight(text);
+  const lines = text.split(String.fromCharCode(10)).length;
+  const nums = [];
+  for (let k = 1; k <= lines; k++) nums.push(k);
+  gutter.innerHTML = '<div>' + nums.join('<br>') + '</div>';
+  const sl = document.getElementById('stLines'); if (sl) sl.textContent = lines;
+  syncScroll();
+}
+function syncScroll() {
+  hlLayer.scrollTop = codeEditor.scrollTop;
+  hlLayer.scrollLeft = codeEditor.scrollLeft;
+  gutter.scrollTop = codeEditor.scrollTop;
+}
+codeEditor.addEventListener('input', refreshEditor);
+codeEditor.addEventListener('scroll', syncScroll);
+refreshEditor();
+
+const history = [];
+let okRuns = 0, totalRuns = 0;
+function countNodes(n) {
+  if (!n) return 0;
+  let c = 1;
+  if (n.kids) for (const k of n.kids) c += countNodes(k);
+  return c;
+}
+function recordRun(ok, t0, ast) {
+  totalRuns += 1;
+  if (ok) okRuns += 1;
+  history.push(ok);
+  if (history.length > 7) history.shift();
+  const pct = Math.round(okRuns * 100 / totalRuns);
+  document.getElementById('stRate').textContent = pct;
+  document.getElementById('stRing').style.strokeDashoffset = String(263.9 * (1 - okRuns / totalRuns));
+  document.getElementById('stRuns').textContent = totalRuns;
+  document.getElementById('stMs').textContent = Math.round(performance.now() - t0);
+  document.getElementById('stNodes').textContent = countNodes(ast);
+  drawBars();
+}
+function drawBars() {
+  let h = '';
+  for (let i = 0; i < 7; i++) {
+    const v = history[history.length - 7 + i];
+    h += '<i class="' + (v === true ? 'ok' : (v === false ? 'bad' : '')) + '"></i>';
+  }
+  document.getElementById('stBars').innerHTML = h;
+}
+drawBars();
 
 // Capture-phase shortcut handler so F5 and Ctrl+Enter work regardless of focused element.
 window.addEventListener('keydown', (e) => {
