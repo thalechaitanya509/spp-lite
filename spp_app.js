@@ -267,6 +267,7 @@ const HTML_PAGE = `<!DOCTYPE html>
   #hl, #codeEditor { position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 4px 16px 12px 4px; border: none; outline: none; resize: none; font: 14px/21px var(--mono); white-space: pre; tab-size: 4; }
   #hl { overflow: hidden; pointer-events: none; color: var(--text); }
   #codeEditor { overflow: auto; background: transparent; color: transparent; caret-color: var(--g1); }
+  #codeEditor::placeholder { color: var(--tok-com); opacity: 1; font-style: italic; }
   #codeEditor::selection { background: rgba(74,222,128,0.35); }
   .tk-kw { color: var(--tok-kw); font-weight: 700; }
   .tk-str { color: var(--tok-str); }
@@ -318,7 +319,7 @@ const HTML_PAGE = `<!DOCTYPE html>
         <div class="gutter" id="gutter"></div>
         <div class="code-wrap">
           <pre id="hl" aria-hidden="true"></pre>
-          <textarea id="codeEditor" spellcheck="false" wrap="off"></textarea>
+          <textarea id="codeEditor" spellcheck="false" wrap="off" placeholder="// write S++ Lite code here, then press Run (F5)"></textarea>
         </div>
       </div>
     </div>
@@ -593,7 +594,7 @@ window.addEventListener('focus', pingServer);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') pingServer();
 });
-loadDemo();
+outputBox.textContent = 'Write some code and press Run (F5), or click Load demo.spl.';
 </script>
 </body>
 </html>`;
